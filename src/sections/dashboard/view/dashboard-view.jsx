@@ -1,32 +1,33 @@
-// ----------------------------------------------------------------------
+import { useState, useEffect } from 'react';
 
-import { useForm } from 'react-hook-form';
+import { Box, Typography } from '@mui/material';
 
-import { Typography } from '@mui/material';
-
-import { Form } from 'src/components/hook-form';
+import DashboardForm from './dashboard-form';
 
 export default function DashboardView() {
-  const methods = useForm();
+  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(null);
 
-  const { handleSubmit } = methods;
+  useEffect(() => {
+    fetch('/data.json')
+      .then((resp) => resp.json())
+      .then(setData)
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-  const onSubmit = handleSubmit((data) => {
-    console.log(data);
-  });
+  if (loading) return <>Loading...</>;
+
+  if (!data) return <>No Data</>;
 
   return (
     <>
       <Typography variant="h3" textAlign="center">
         Welcome to RUNC!
       </Typography>
-      <Form methods={methods} onSubmit={onSubmit}>
-        {/*
-      import Field component from src/components/hook-form
-      and use them based on the json file you were given :
-      <Filed.Text ...hook form props />
-      */}
-      </Form>
+      <Box mt={4}>
+        <DashboardForm data={data} />
+      </Box>
     </>
   );
 }
