@@ -10,7 +10,13 @@ import { CONFIG } from './config-global';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
-  <BrowserRouter basename={CONFIG.site.basePath}>
+  <BrowserRouter
+    basename={CONFIG.site.basePath}
+    future={{
+      v7_startTransition: true,
+      v7_relativeSplatPath: true,
+    }}
+  >
     <Suspense>
       <App />
     </Suspense>
